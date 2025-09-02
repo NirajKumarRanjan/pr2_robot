@@ -1,0 +1,7 @@
+<launch>
+    <node name = "talker_1" pkg = "beginner_tutorials" type = "talker.py" output = "screen">
+    </node>
+    <node name = "listener_1" pkg = "beginner_tutorials" type = "listener.py" output = "screen">
+        
+    </node>
+</launch>

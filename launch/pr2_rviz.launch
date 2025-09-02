@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<launch>
+
+    <!-- <rosparam param="robot_description" file = "$(find beginner_tutorials)/urdf/pr2.urdf"></rosparam> -->
+
+    <param name="robot_description" command="$(find xacro)/xacro $(find beginner_tutorials)/urdf/pr2.urdf.xacro"/>
+
+    <!-- <node pkg="joint_state_publisher" type="joint_state_publisher" name="node_to_publish_joint_TF"> -->
+        
+    <!-- </node> -->
+
+    <node pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" name="node_to_interact_joint_in_rviz_and_TF" />
+
+    <node pkg="rviz" type="rviz" name="node_to_start_rviz" args="-d $(find beginner_tutorials)/rviz/pr2.rviz">
+        
+    </node>
+
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="node_to_avail_robot_description">
+        
+    </node>
+    
+    <node pkg="tf" type="static_transform_publisher" name="node_to_publish_tf_map_to_base" args="0.0 0.0 0.0 0.0 0.0 0.0 map base_footprint 100">
+
+    </node>
+</launch>

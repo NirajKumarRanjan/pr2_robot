@@ -1,0 +1,39 @@
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 50
+
+head_swivel_position_controller:
+  type: effort_controllers/JointVelocityController
+  joint: head_swivel
+  pid: {p: 0.1, i: 0.01, d: 0.01}
+
+# Differential drive controller
+diff_drive_controller:
+  type: diff_drive_controller/DiffDriveController
+  publish_rate: 50
+
+  left_wheel: ['left_front', 'left_back']
+  right_wheel: ['right_front', 'right_back']
+
+  wheel_separation: 0.5       # distance between wheels [m]
+  wheel_radius: 0.05          # radius of wheels [m]
+
+  cmd_vel_timeout: 0.25
+  enable_odom_tf: true
+
+  odom_frame_id: odom
+  base_frame_id: base_footprint
+
+  # Odometry covariances for EKF/localization
+  pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
+  twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
+
+  # wheel_separation_multiplier: -1.0
+
+# PID gains for gazebo_ros_control must be at top level
+gazebo_ros_control:
+  pid_gains:
+    left_front:  {p: 10.0, i: 0.1, d: 0.01}
+    left_back:   {p: 10.0, i: 0.1, d: 0.01}
+    right_front: {p: 10.0, i: 0.1, d: 0.01}
+    right_back:  {p: 10.0, i: 0.1, d: 0.01}

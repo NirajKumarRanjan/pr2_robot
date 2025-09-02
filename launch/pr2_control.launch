@@ -1,0 +1,9 @@
+<launch>
+  <!-- Load controllers -->
+  <rosparam file="$(find beginner_tutorials)/config/pr2_control.yaml" command="load"/>
+
+  <!-- Spawn controllers -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner"
+        respawn="false" output="screen"
+        args="joint_state_controller diff_drive_controller head_swivel_position_controller"/>
+</launch>
